@@ -1,13 +1,14 @@
 package com.kishor.expensetracker.entity;
 
-
-
 import java.time.LocalDate;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 @Entity
 public class Expense {
@@ -16,17 +17,32 @@ public class Expense {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Title is required")
     private String title;
 
+    @NotNull(message = "Amount is required")
+    @Positive(message = "Amount must be greater than 0")
     private Double amount;
 
+    @NotBlank(message = "Category is required")
     private String category;
 
+    @NotNull(message = "Date is required")
     private LocalDate date;
 
     private String description;
 
     public Expense() {
+    }
+
+    public Expense(Long id, String title, Double amount, String category,
+                   LocalDate date, String description) {
+        this.id = id;
+        this.title = title;
+        this.amount = amount;
+        this.category = category;
+        this.date = date;
+        this.description = description;
     }
 
     public Long getId() {
