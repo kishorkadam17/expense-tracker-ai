@@ -6,6 +6,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -32,17 +34,23 @@ public class Expense {
 
     private String description;
 
+    // Relationship with User
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
     public Expense() {
     }
 
     public Expense(Long id, String title, Double amount, String category,
-                   LocalDate date, String description) {
+                   LocalDate date, String description, User user) {
         this.id = id;
         this.title = title;
         this.amount = amount;
         this.category = category;
         this.date = date;
         this.description = description;
+        this.user = user;
     }
 
     public Long getId() {
@@ -91,5 +99,13 @@ public class Expense {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }
